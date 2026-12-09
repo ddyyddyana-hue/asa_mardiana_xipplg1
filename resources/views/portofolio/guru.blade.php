@@ -27,7 +27,7 @@
         color: #888;
     }
 
-    /* Tombol Tambah Guru */
+
     .btn-tambah-guru {
         background-color: #dedede;
         color: #000;
@@ -44,7 +44,7 @@
         background-color: #cccccc;
     }
 
-    /* Tombol Aksi */
+    
     .btn-aksi {
         background-color: #dedede;
         color: #000;
@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const tombolTambah = document.getElementById('tambahGuru');
     const dataGuru = document.getElementById('dataGuru');
 
-    // Membuat input
+    
     function buatInput(nilai, tipe = 'text') {
         const input = document.createElement('input');
 
@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return input;
     }
 
-    // Mengubah baris menjadi mode edit
+    
     function editGuru(baris) {
 
         if (baris.dataset.editing === 'true') return;
@@ -155,27 +155,26 @@ document.addEventListener('DOMContentLoaded', function () {
             baris.cells[3].textContent.trim()
         ];
 
-        // Kolom No
+        
         baris.cells[0].replaceChildren(
             buatInput(nilai[0], 'number')
         );
 
-        // Kolom Foto
+        
         baris.cells[1].replaceChildren(
             buatInput(nilai[1])
         );
 
-        // Kolom Nama Guru
         baris.cells[2].replaceChildren(
             buatInput(nilai[2])
         );
 
-        // Kolom Mata Pelajaran
+        
         baris.cells[3].replaceChildren(
             buatInput(nilai[3])
         );
 
-        // Tombol Simpan dan Batal
+        
         baris.cells[4].innerHTML = `
             <button type="button" class="btn-aksi simpanGuru">
                 Simpan
@@ -188,7 +187,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     }
 
-    // Menyimpan perubahan
+    
     function simpanGuru(baris) {
 
         const inputs = baris.querySelectorAll('.input-guru');
@@ -203,7 +202,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        // Menyimpan nilai ke tabel
+        
         baris.cells[0].textContent = nomor;
 
         const fotoDiv = document.createElement('div');
@@ -215,7 +214,7 @@ document.addEventListener('DOMContentLoaded', function () {
         baris.cells[2].textContent = nama;
         baris.cells[3].textContent = mapel;
 
-        // Mengembalikan tombol
+        
         baris.cells[4].innerHTML = `
             <button type="button" class="btn-aksi editGuru">
                 Edit
@@ -229,7 +228,7 @@ document.addEventListener('DOMContentLoaded', function () {
         baris.dataset.editing = 'false';
     }
 
-    // Membatalkan perubahan
+    
     function batalGuru(baris) {
 
         const dataLama = baris.dataset.dataLama;
@@ -262,11 +261,11 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        // Jika baris baru belum disimpan, hapus saja
+        
         baris.remove();
     }
 
-    // Event tombol tabel
+    
     dataGuru.addEventListener('click', function(e) {
 
         const tombol = e.target.closest('button');
@@ -307,7 +306,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     });
 
-    // Tombol tambah guru
+    
     tombolTambah.addEventListener('click', function() {
 
         const nomor = dataGuru.querySelectorAll('tr').length + 1;
@@ -331,7 +330,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         dataGuru.appendChild(baris);
 
-        // Langsung masuk mode edit
+        
         baris.dataset.dataLama = '';
         editGuru(baris);
 
