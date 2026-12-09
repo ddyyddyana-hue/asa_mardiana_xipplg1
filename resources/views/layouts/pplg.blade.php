@@ -8,7 +8,7 @@
     <title>@yield('title') - PPLG</title>
 
     <style>
-        * {
+        {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -25,7 +25,7 @@
             min-height: 100vh;
         }
 
-        /* SIDEBAR */
+        
         .sidebar {
             width: 100px;
             min-height: 100vh;
@@ -36,7 +36,7 @@
             flex-direction: column;
         }
 
-        /* LOGO */
+        
         .logo {
             text-align: center;
             padding: 8px 0 15px;
@@ -78,7 +78,7 @@
             color: black;
         }
 
-        /* MENU SIDEBAR */
+        
         .menu {
             list-style: none;
             padding: 0 7px;
@@ -114,7 +114,7 @@
             text-align: center;
         }
 
-        /* LOGOUT */
+        
         .logout {
             margin-top: auto;
             padding: 15px 8px;
@@ -128,7 +128,7 @@
             cursor: pointer;
         }
 
-        /* BAGIAN KONTEN */
+        
         .main {
             flex: 1;
             background: white;
@@ -136,7 +136,7 @@
             position: relative;
         }
 
-        /* HEADER SEARCH DAN PEOPLE */
+        
         .top-icons {
             height: 45px;
             display: flex;
@@ -162,7 +162,7 @@
             color: #4d75a6;
         }
 
-        /* KOLOM SEARCH */
+        
         .search-box {
             display: none;
             width: 180px;
@@ -181,14 +181,14 @@
             padding: 10px 12px;
         }
 
-        /* JUDUL HALAMAN */
+        
         .page-title {
             font-size: 13px;
             font-weight: bold;
             margin-bottom: 15px;
         }
 
-        /* DASHBOARD */
+        
         .welcome-card {
             background: #a3adaf;
             border-radius: 8px;
@@ -238,7 +238,7 @@
             font-weight: bold;
         }
 
-        /* DATA GURU */
+        
         .guru-card {
             background: #f5f5f5;
             border-radius: 8px;
@@ -312,7 +312,7 @@
             font-size: 8px;
         }
 
-        /* PROFIL JURUSAN */
+        
         .profil-wrapper {
             display: flex;
             align-items: flex-start;
@@ -360,7 +360,7 @@
             line-height: 1.5;
         }
 
-        /* MENU MOBILE */
+        
         .mobile-menu {
             display: none;
         }
@@ -369,7 +369,7 @@
             display: none;
         }
 
-        /* RESPONSIVE HP */
+        
         @media (max-width: 600px) {
 
             .container {
@@ -526,7 +526,7 @@
 
 <div class="container">
 
-    <!-- SIDEBAR DESKTOP -->
+    
     <aside class="sidebar">
 
         <div class="logo">
@@ -537,10 +537,10 @@
             <h5>PPLG</h5>
         </div>
 
-        <!-- MENU SIDEBAR -->
+        
 <ul class="menu">
 
-    <!-- DASHBOARD -->
+    
     <li>
         <a href="{{ route('dashboard') }}"
            class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
@@ -559,7 +559,7 @@
         </a>
     </li>
 
-    <!-- DATA GURU -->
+    
     <li>
         <a href="{{ route('guru') }}"
            class="{{ request()->routeIs('guru') ? 'active' : '' }}">
@@ -578,7 +578,7 @@
         </a>
     </li>
 
-    <!-- PROFIL JURUSAN -->
+    
     <li>
         <a href="{{ route('profil') }}"
            class="{{ request()->routeIs('profil') ? 'active' : '' }}">
@@ -598,7 +598,7 @@
 
 </ul>
 
-        <!-- LOGOUT -->
+        
         <div class="logout">
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
@@ -608,10 +608,10 @@
 
     </aside>
 
-    <!-- BAGIAN KONTEN -->
+    
     <main class="main">
 
-        <!-- HEADER MOBILE -->
+        
         <div class="mobile-header">
 
             <div class="logo-mark">
@@ -625,7 +625,7 @@
 
         </div>
 
-        <!-- MENU MOBILE -->
+        
 <div class="mobile-menu" id="mobileMenu">
 
     <a href="{{ route('dashboard') }}">
@@ -647,10 +647,10 @@
 
 </div>
 
-        <!-- ICON SEARCH DAN PEOPLE DESKTOP -->
+         
 <div class="top-icons">
 
-    <!-- SEARCH -->
+    
     <button type="button"
             id="searchButton"
             title="Cari Data Guru">
@@ -664,7 +664,7 @@
 
     </button>
 
-    <!-- KOLOM PENCARIAN -->
+    
     <input
         type="text"
         id="searchInput"
@@ -673,7 +673,7 @@
         value="{{ request('search') }}"
     >
 
-    <!-- PEOPLE -->
+    
     <a href="{{ route('profil') }}" title="Profil Jurusan">
 
         <svg width="18" height="18" viewBox="0 0 24 24"
@@ -689,7 +689,7 @@
     </a>
 
 </div>
-        <!-- ISI HALAMAN -->
+        
         <div class="content">
 
             @yield('content')
@@ -702,7 +702,7 @@
 
 <script>
 
-    // MENU MOBILE
+    
     function toggleMenu() {
         document.getElementById('mobileMenu')
             .classList.toggle('show');
@@ -713,7 +713,7 @@
         const searchButton = document.getElementById('searchButton');
         const searchInput = document.getElementById('searchInput');
 
-        // MEMBUKA DAN MENUTUP SEARCH
+        
         searchButton.addEventListener('click', function () {
 
             searchInput.classList.toggle('show');
@@ -726,7 +726,7 @@
 
         });
 
-        // PENCARIAN DENGAN ENTER
+        
         searchInput.addEventListener('keydown', function (event) {
 
             if (event.key === 'Enter') {
@@ -745,7 +745,7 @@
 
         });
 
-        // FILTER TABEL DATA GURU
+        
         const params = new URLSearchParams(window.location.search);
         const keyword = params.get('search');
 
