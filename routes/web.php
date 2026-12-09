@@ -15,22 +15,22 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
 
-    // Dashboard
+    
     Route::get('/dashboard', function () {
         return view('portofolio.dashboard');
     })->name('dashboard');
 
-    // Data Guru
+    
     Route::get('/guru', function () {
         return view('portofolio.guru');
     })->name('guru');
 
-    // Profil Jurusan
+    
     Route::get('/profil', function () {
         return view('portofolio.profil');
     })->name('profil');
 
-    // Logout
+    
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
